@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "chat:assets": "cp tokenizer-qwen.json tokenizer-qwen-config.json node_modules/@huggingface/tokenizers/dist/tokenizers.mjs web/",
+    "chat:deploy": "npm run chat:assets && wrangler deploy -c chat.jsonc --secrets-file .edge/secret.json --no-autoconfig",
+    "build": "rustc --edition=2021 --target wasm32-unknown-unknown --crate-type cdylib -O -C target-feature=+simd128 kernel.rs -o kernel.wasm",
+    "start": "node run.mjs",
+    "test": "node run.mjs --test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@huggingface/tokenizers": "^0.2.0",
+    "miniflare": "^5.20261208.1",
+    "wrangler": "^4.173.1"
+  }
+}

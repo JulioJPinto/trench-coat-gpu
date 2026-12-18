@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+*.safetensors
+*.wasm
+tokenizer*.json
+shards/
+.edge/
+web/tokenizers.mjs
+.env
+.env.*
+.envrc
+.dev.vars
+.dev.vars.*

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shard Chat</title>
+<link rel="icon" href="bot.svg">
+<link rel="stylesheet" href="style.css">
+<header>
+  <strong><img src="bot.svg" width="36" alt="">Shard Chat</strong>
+  <button id="reset">＋ New chat</button>
+</header>
+<main>
+  <section id="welcome">
+    <div class="art"><img src="bot.svg" width="110" alt=""></div>
+    <h1>What’s on your mind?</h1>
+    <p>Chat with Qwen2.5-0.5B-Instruct running on 12 Cloudflare Durable Objects.</p>
+    <div id="ideas">
+      <button>Explain DNS in two sentences</button>
+      <button>Write a haiku about the cloud</button>
+      <button>What is a neural network?</button>
+    </div>
+  </section>
+  <section id="log" role="log" aria-label="Chat"></section>
+</main>
+<footer>
+  <div id="status" role="status"></div>
+  <form>
+    <textarea autofocus rows="2" aria-label="Message" placeholder="Ask something…" maxlength="2000"></textarea>
+    <div class="bar">
+      <small>Qwen2.5 · 0.5B · 12 DOs</small>
+      <button id="send" aria-label="Send" disabled>↑</button>
+    </div>
+  </form>
+  <aside>512-token context · 64 per reply · Cache expires after 15 min idle</aside>
+</footer>
+<script type="module" src="app.js"></script>
+</html>
